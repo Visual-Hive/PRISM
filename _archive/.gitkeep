@@ -1,0 +1,12 @@
+# Archive
+
+Completed projects get moved here, not deleted.
+
+Structure:
+  _archive/
+  ├── projects/           # Completed project folders
+  │   └── project-name/
+  └── areas/              # Retired area files (if a responsibility ends)
+
+This preserves context and searchable history.
+Use `git log` to see the timeline of when things moved here.

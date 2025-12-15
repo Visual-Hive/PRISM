@@ -1,0 +1,6 @@
+# Processed Inbox Archive
+
+Audio files and other inbox items get moved here after Cline processes them.
+Files are prefixed with the date they were processed: YYYY-MM-DD_original-name.ext
+
+This preserves the originals while keeping the inbox clean.

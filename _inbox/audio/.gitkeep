@@ -1,0 +1,17 @@
+# Audio Inbox
+
+Drop voice memos here (.m4a, .mp3, .wav, etc.)
+
+During the morning standup workflow, Cline will:
+1. Transcribe using Whisper (if installed)
+2. Extract tasks and notes from the transcription
+3. Route them to appropriate project/area files
+4. Move the original audio to _processed/
+
+To install Whisper:
+  brew install openai-whisper
+  # or
+  brew install whisper-cpp
+
+If Whisper isn't available, you can drop text transcriptions 
+into quick.md instead (iOS voice memos can auto-transcribe).
