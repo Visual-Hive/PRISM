@@ -4,6 +4,30 @@
 
 ## The Routine
 
+### Step 0: Intelligence Check (NEW)
+
+**Before anything else, check the knowledge base for warnings:**
+
+1. **Read `_knowledge/bottlenecks.md`** - What's waiting on Richard?
+   - Flag anything > 3 days as ⚠️
+   - Flag anything > 5 days as 🚨
+   
+2. **Scan `_knowledge/clients/`** for each client file:
+   - Check `Last Contact` date vs `Contact Threshold`
+   - Flag clients approaching or exceeding their threshold
+   - Note payment status issues (overdue, paused but working)
+   
+3. **Scan `_knowledge/team/`** for each team member:
+   - Check `Last 1:1` vs `Check-in frequency`
+   - Check for any `Pending From You` items
+   
+4. **Check project staleness:**
+   - For each `projects/*/tasks.md`, check last modified date
+   - Flag projects with no activity > 14 days
+   - Cross-reference with client contact thresholds
+
+5. **Build the Intelligence Report** (present this FIRST in standup)
+
 ### Step 1: Archive Yesterday
 
 1. Check if `TODAY.md` exists and contains a past date in the header
@@ -144,6 +168,26 @@ grep -r "!p1" projects/ areas/
 
 "Good morning! Here's your standup:
 
+---
+
+## 🚨 INTELLIGENCE ALERT (Check First!)
+
+**Things waiting on YOU:**
+- 🚨 Budget approval for Sarah (6 days) - she's blocked
+- ⚠️ Contract review for Acme (4 days) - client waiting
+
+**Clients needing attention:**
+- 🔴 Beta Inc: No contact in 12 days (threshold: 7 days) + payment overdue
+- 🟡 Gamma Corp: Approaching silence threshold (5/7 days)
+
+**Team check-ins due:**
+- Mike: Last 1:1 was 3 weeks ago (frequency: bi-weekly)
+
+**Stagnating projects:**
+- [[projects/acme-mobile]]: No activity in 21 days
+
+---
+
 **Today's Load:** 7 tasks
 - 3 from active projects  
 - 2 rolled from yesterday
@@ -160,3 +204,16 @@ grep -r "!p1" projects/ areas/
 - Contract from legal (5 days)
 
 Your TODAY.md is ready. What's your Top 3 for today?"
+
+---
+
+## Auto-Learning During Standup
+
+After presenting the standup, the system should:
+
+1. **Update `_knowledge/bottlenecks.md`** with current @waiting:richard items
+2. **Log patterns detected:**
+   - If same task rolled 3+ times → add to `_knowledge/patterns.md` under "Chronic Rollers"
+   - If client silence detected → update that client's file with the event
+3. **Update `_knowledge/clients/_overview.md`** with current status of all clients
+4. **Update `_knowledge/team/_overview.md`** with who needs attention
